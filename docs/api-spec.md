@@ -32,7 +32,7 @@ DB 스키마는 `db/schema.sql`, 테이블 설명은 `db/README.md`에 있다. A
 | GET | `/api/config` | 프론트 공개 설정: 카카오 지도 JavaScript 키, GA4 측정 ID (**구현됨**) | 불필요 | `getRuntimeConfig` (`js/runtimeConfig.js`가 한 번만 호출) | 없음 (`USE_MOCK`이면 호출하지 않고 `config.js` 값) |
 | GET | `/health` | 서버 상태 확인 (**구현됨**) | 불필요 | - | - |
 
-"프론트 함수 없음"은 서버에 먼저 만들고 프론트에서 나중에 연결할 API다. **구현됨**은 `backend/app/api/`에 있고 `/docs`(Swagger)에서 시험할 수 있다. 나머지는 가안이다.
+"프론트 함수 없음"은 서버에 먼저 만들고 프론트에서 나중에 연결할 API다. **구현됨**은 `backend/app/api/`에 있고 `/docs`(Swagger, `ENABLE_DOCS=true`일 때만 열림)에서 시험할 수 있다. 나머지는 가안이다.
 
 **[해민과 합의 필요]** 표시가 붙은 항목은 맨 아래 "해민과 정할 것"에 모아 두었다.
 

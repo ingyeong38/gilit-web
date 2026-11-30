@@ -62,6 +62,7 @@ class Settings:
     auth_store: str = "memory"  # 회원·세션 저장소. memory(재시작하면 사라짐) | mysql
     cookie_secure: bool = True  # 세션 쿠키의 Secure 속성. 로컬 http에서 쿠키가 안 실리면 false
     secret_key: str | None = field(default=None, repr=False)  # 서명용 비밀 값 (OAuth state 쿠키)
+    enable_docs: bool = False  # /docs, /redoc, /openapi.json 공개 여부. 로컬 개발에서만 true
     # MySQL 접속 정보. 로컬 MySQL과 RDS는 이 값만 다르다. 코드에 기본 호스트·계정을 두지 않는다.
     db_host: str | None = None
     db_port: int = 3306
@@ -115,6 +116,7 @@ class Settings:
             auth_store=_auth_store_env(env),
             cookie_secure=_bool_env(env, "COOKIE_SECURE", cls.cookie_secure),
             secret_key=env.get("SECRET_KEY", "").strip() or None,
+            enable_docs=_bool_env(env, "ENABLE_DOCS", cls.enable_docs),
             db_host=env.get("DB_HOST", "").strip() or None,
             db_port=_int_env(env, "DB_PORT", cls.db_port),
             db_name=env.get("DB_NAME", "").strip() or None,

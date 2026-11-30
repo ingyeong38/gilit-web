@@ -16,6 +16,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.ai_summary.errors import SummaryRequestError
+from app.api.security_headers import apply_security_headers
 from app.auth.errors import AuthError
 from app.favorites.errors import FavoriteError
 from app.history.errors import HistoryError
@@ -178,7 +179,10 @@ async def handle_summary_request_error(request: Request, error: SummaryRequestEr
 
 async def handle_unexpected_error(request: Request, error: Exception) -> JSONResponse:
     logger.exception("처리하지 못한 오류: %s %s", request.method, request.url.path)
-    return _message(500, INTERNAL_ERROR_MESSAGE)
+    response = _message(500, INTERNAL_ERROR_MESSAGE)
+    # 이 응답은 ServerErrorMiddleware가 보내 SecurityHeadersMiddleware 바깥이다. 헤더를 직접 붙인다.
+    apply_security_headers(response.headers)
+    return response
 
 
 def install_error_handlers(app: FastAPI) -> None:

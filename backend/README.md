@@ -53,7 +53,7 @@ venv/Scripts/python -m pip install -r requirements-dev.txt
 # 테스트 (실제 API는 부르지 않는다)
 venv\Scripts\python -m pytest
 
-# 웹 서버. http://127.0.0.1:8000/docs 에서 요청을 시험한다
+# 웹 서버. .env에 ENABLE_DOCS=true를 두면 http://127.0.0.1:8000/docs 에서 요청을 시험한다 (기본 꺼짐)
 venv\Scripts\python -m uvicorn app.main:app --reload --port 8000
 
 # 실제 카카오 데이터로 웹 서버 실행 (.env에 ROUTE_PROVIDER=kakao를 두어도 된다)
