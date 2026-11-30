@@ -16,6 +16,7 @@ from app.api import stats as stats_api
 from app.api.errors import install_error_handlers
 from app.api.origin import install_origin_check
 from app.api.routes import resolve_place
+from app.api.security_headers import SecurityHeadersMiddleware
 from app.auth import AuthService, create_auth_service
 from app.auth.oauth import OAuthClient
 from app.auth.oauth_state import UsedStates
@@ -103,6 +104,10 @@ def create_app(
         title="길잇 API",
         version="0.1.0",
         description="도착 희망 시각으로 권장 출발시각을 알려 주는 길찾기 서비스 API. 명세: docs/api-spec.md",
+        # API 문서(Swagger·ReDoc·OpenAPI JSON)는 ENABLE_DOCS=true일 때만 연다. 운영 기본값은 닫힘.
+        docs_url="/docs" if settings.enable_docs else None,
+        redoc_url="/redoc" if settings.enable_docs else None,
+        openapi_url="/openapi.json" if settings.enable_docs else None,
     )
     # 길찾기 응답은 캐시하지 않는다 (카카오 약관). 소요시간 그래프도 마찬가지다. 일일 예산과 작업 스레드는 프로세스에 하나씩 둔다.
     app.state.graph_budget = DailyCallBudget(settings.graph_daily_call_budget)
@@ -130,6 +135,8 @@ def create_app(
         allow_headers=["Content-Type"],
     )
     install_origin_check(app, settings.cors_origins)
+    # 보안 헤더는 가장 바깥이다. 출처 검사 403, CORS 응답, 정적 파일(main.py의 mount)에도 붙는다.
+    app.add_middleware(SecurityHeadersMiddleware)
     install_error_handlers(app)
     app.include_router(health.router)
     app.include_router(config_api.router)

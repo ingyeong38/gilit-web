@@ -346,7 +346,8 @@ def test_same_route_query_twice_calls_provider_every_time():
 
 
 def test_openapi_shows_card_schema():
-    spec = client().get('/openapi.json').json()
+    api = TestClient(create_app(Settings(route_provider="kakao", enable_docs=True), RoadProvider(), clock=lambda: NOW))
+    spec = api.get('/openapi.json').json()
     schema = spec['paths']['/api/routes']['get']['responses']['200']['content']['application/json']['schema']
     assert schema['items']['$ref'].endswith('/RouteCardResponse')
     assert list(spec['components']['schemas']['RouteCardResponse']['properties']) == CARD_FIELDS

@@ -349,7 +349,7 @@ def test_create_app_reads_environment(monkeypatch):
 
 
 def test_swagger_docs_list_departure_endpoint():
-    client = make_client()
+    client = make_client(settings=Settings(enable_docs=True))
 
     assert client.get("/docs").status_code == 200
     spec = client.get("/openapi.json").json()

@@ -522,7 +522,7 @@ def test_passed_arrive_is_400():
 
 
 def test_openapi_lists_graph_endpoint():
-    schema = make_api(GraphProvider()).get("/openapi.json").json()
+    schema = make_api(GraphProvider(), enable_docs=True).get("/openapi.json").json()
 
     operation = schema["paths"]["/api/routes/graph"]["get"]
     assert "card" in {parameter["name"] for parameter in operation["parameters"]}

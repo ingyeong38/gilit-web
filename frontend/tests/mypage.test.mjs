@@ -299,7 +299,7 @@ const days = (now) => json(m.lastSevenDays(now));
   assert.match(page, /from "\/js\/mypage\.js\?v=mypage-\d{8}-\d+"/);
   // 캐시 버전: HTML의 CSS·JS와 페이지 스크립트의 import가 같은 값이고, 처음 값(-1)이 아니다
   const versions = new Set([...html.matchAll(/mypage\.(?:css|js)\?v=([\w-]+)"/g), ...page.matchAll(/mypage\.js\?v=([\w-]+)"/g)].map((match) => match[1]));
-  assert.deepEqual([...versions], ['mypage-20261119-8']);
+  assert.deepEqual([...versions], ['mypage-20261130-1']);
   // 즐겨찾기: api.js getFavorites, 카드 클릭은 links.js buildSearchUrl로 이동. "준비 중" 토스트·TODO·mypage 안의 mock 목록은 없다
   {
     const pureSource = await read('../js/mypage.js');

@@ -20,7 +20,7 @@ import {
   saveNickname,
   validateNickname,
   weeklySummary,
-} from "/js/mypage.js?v=mypage-20261119-8";
+} from "/js/mypage.js?v=mypage-20261130-1";
 
 const PLACE_ICONS = { 집: "home", 회사: "wallet", 학교: "star" };
 
@@ -188,7 +188,7 @@ function renderFavorites(list) {
   favoritesBox.innerHTML = `<ul class="my-favorites-grid" aria-label="즐겨찾기 장소 (최대 3개)">${places.map((place) => `
     <li><button class="my-favorite-card" type="button"
         data-name="${escapeHtml(place.name)}" data-address="${escapeHtml(place.address)}"
-        data-lat="${place.lat ?? ""}" data-lng="${place.lng ?? ""}"
+        data-lat="${escapeHtml(place.lat ?? "")}" data-lng="${escapeHtml(place.lng ?? "")}"
         aria-label="${escapeHtml(`${place.name}, ${place.addressText}`)}">
       <span aria-hidden="true">${icon(PLACE_ICONS[place.type] ?? "location", { size: 20 })}</span>
       <div><b>${escapeHtml(place.name)}</b><small class="${place.hasAddress ? "" : "is-missing"}">${escapeHtml(place.addressText)}</small></div>

@@ -2,7 +2,7 @@
 
     venv/Scripts/python -m uvicorn app.main:app --reload --port 8000
 
-API 문서(Swagger)는 http://127.0.0.1:8000/docs 에 있다. 테스트는 이 모듈 대신 app.api.factory.create_app을 쓴다
+API 문서(Swagger)는 ENABLE_DOCS=true일 때 http://127.0.0.1:8000/docs 에 있다 (기본은 꺼짐). 테스트는 이 모듈 대신 app.api.factory.create_app을 쓴다
 (이 모듈을 import하면 .env를 읽는다).
 """
 
