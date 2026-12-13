@@ -1,0 +1,15 @@
+
+
+
+[Unit]
+Description=Gilit FastAPI
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/gilit-web/backend
+ExecStart=/home/ubuntu/gilit-web/backend/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
